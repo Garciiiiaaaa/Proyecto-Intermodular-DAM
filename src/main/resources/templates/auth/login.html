@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administración – El Pájaro Verde</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body
+    style="min-height:100vh;display:flex;align-items:center;justify-content:center;background-color:var(--color-bg-light);">
+
+    <div class="card" style="max-width:420px;width:100%;padding:2.5rem;box-shadow:0 10px 25px -5px rgba(0,0,0,0.1);">
+
+        <!-- Logo -->
+        <div class="logo" style="justify-content:center;margin-bottom:2rem;">
+            <img th:src="@{/images/favicon.PNG}" alt="Logo El Pájaro Verde">
+            El Pájaro Verde
+        </div>
+
+        <!-- Cabecera -->
+        <h1 style="font-size:1.5rem;font-weight:800;text-align:center;margin-bottom:0.5rem;">Panel de Administración
+        </h1>
+        <p class="text-muted" style="text-align:center;margin-bottom:2rem;">Acceso restringido</p>
+
+        <!-- Mensaje de error -->
+        <div th:if="${error}"
+            style="background:#fee2e2;border:1px solid #fca5a5;border-radius:var(--radius-md);padding:0.75rem 1rem;margin-bottom:1rem;color:#991b1b;font-size:0.875rem;font-weight:500;display:flex;align-items:center;gap:0.5rem;">
+            <span class="material-symbols-outlined" style="font-size:1rem;">error</span>
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- Formulario -->
+        <form th:action="@{/auth/login}" method="post">
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" name="email" id="email" class="form-input" placeholder="admin@elpajaroverde.com"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Contraseña</label>
+                <input type="password" name="password" id="password" class="form-input" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.5rem;">
+                Acceder al Panel
+            </button>
+
+
+        </form>
+        <br />
+        <a th:href="@{/}" class="btn btn-primary btn-full">Volver al Inicio</a>
+    </div>
+
+</body>
+
+</html>

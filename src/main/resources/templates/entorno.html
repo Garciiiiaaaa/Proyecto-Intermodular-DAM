@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entorno - El Pájaro Verde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+    <!--HEADER-->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="container" style="padding: 4rem 1rem;">
+        <section class="hero hero-sm"
+            th:style="|background-image: url('@{/images/Naturaleza3.PNG}'); border-radius: var(--radius-xl); margin-bottom: 4rem;|">
+            <div class="hero-overlay" style="border-radius: var(--radius-xl);"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Ribera del Duero</span>
+                <h1 class="h1" style="font-size: 3rem;">Respira la Naturaleza</h1>
+            </div>
+        </section>
+
+        <section class="grid-2" style="margin-bottom: 6rem; align-items: center;">
+            <img th:src="@{/images/Comarca1.PNG}" alt="Pueblo" style="border-radius: var(--radius-lg);">
+            <div>
+                <div
+                    style="display: flex; align-items: center; gap: 0.5rem; color: var(--color-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">
+                    <span style="width: 30px; height: 2px; background: currentColor;"></span>
+                    El Pueblo
+                </div>
+                <h2 class="section-title">Fompedraza:<br>Encanto Rural</h2>
+                <p class="text-muted">Pasea por calles de piedra y descubre la arquitectura tradicional de un pueblo con
+                    historia. Aquí, el silencio es el protagonista y el ritmo lo marcan las estaciones.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="h2" style="text-align: center; margin-bottom: 1rem;">Naturaleza y Rutas</h2>
+            <p class="text-muted"
+                style="text-align: center; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Explora la Senda del Duero y los caminos que rodean nuestra casa.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><span class="material-symbols-outlined">hiking</span></div>
+                    <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Senderismo</h3>
+                    <p class="text-muted">Rutas suaves entre valles y viñedos. Perfectas para amaneceres tranquilos.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><span class="material-symbols-outlined">directions_bike</span></div>
+                    <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Ciclismo</h3>
+                    <p class="text-muted">Caminos habilitados para bicicleta de montaña con diferentes niveles de
+                        dificultad.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><span class="material-symbols-outlined">water_drop</span></div>
+                    <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Senda del Duero</h3>
+                    <p class="text-muted">Un recorrido paralelo al río, lleno de vida, vegetación y frescura.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

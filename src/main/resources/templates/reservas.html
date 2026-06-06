@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar – El Pájaro Verde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/reservas.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <!--
+        Variables para el JS del calendario.
+        - CAL_OCUPADAS: el controller pasa "fechasOcupadas" como List<Map<String,String>>
+          con claves "inicio" y "fin". Thymeleaf lo serializa a JSON automáticamente.
+        - Los precios y mínimo de noches vienen de "casa" (CasaResumenDTO) para que
+          el JS siempre esté sincronizado con la base de datos.
+    -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        window.CAL_OCUPADAS = /*[[${fechasOcupadas}]]*/[];
+        window.CAL_PRECIO_FDS = /*[[${casa.precioFinDeSemana}]]*/ 220;
+        window.CAL_PRECIO_NORM = /*[[${casa.precioEntreSemana}]]*/ 150;
+        window.CAL_MIN_NOCHES = /*[[${casa.minimoNoches}]]*/ 2;
+        /*]]>*/
+    </script>
+
+    <main class="container" style="padding:4rem 1rem;">
+
+        <div style="margin-bottom:2.5rem;">
+            <h1 class="h1">Disponibilidad y Reservas</h1>
+            <p class="text-primary" style="font-weight:500;">
+                Selecciona tus fechas en el calendario o int&#237;ntrodu&#250;celas directamente en el formulario.
+            </p>
+        </div>
+
+        <!-- ── Mensajes de error del controller ──────────────────── -->
+        <div th:if="${errorDisponibilidad}" class="alert-error">
+            <span class="material-symbols-outlined" style="font-size:1rem;flex-shrink:0;">error</span>
+            <span th:text="${errorDisponibilidad}"></span>
+        </div>
+
+        <div th:if="${errorNoches}" class="alert-warn">
+            <span class="material-symbols-outlined" style="font-size:1rem;flex-shrink:0;">warning</span>
+            <span th:text="${errorNoches}"></span>
+        </div>
+
+        <div th:if="${errorPago}" class="alert-error">
+            <span class="material-symbols-outlined" style="font-size:1rem;flex-shrink:0;">error</span>
+            <span th:text="${errorPago}"></span>
+        </div>
+
+        <div class="grid-12">
+
+            <!-- ══ Columna principal ══════════════════════════ -->
+            <div class="col-span-8">
+
+                <!-- Calendario visual -->
+                <div class="cal-wrapper">
+                    <div class="cal-nav">
+                        <button class="cal-nav-btn" id="calPrev" type="button" aria-label="Mes anterior">
+                            <span class="material-symbols-outlined" style="font-size:20px;">chevron_left</span>
+                        </button>
+                        <strong id="calTitle" style="font-size:1rem;"></strong>
+                        <button class="cal-nav-btn" id="calNext" type="button" aria-label="Mes siguiente">
+                            <span class="material-symbols-outlined" style="font-size:20px;">chevron_right</span>
+                        </button>
+                    </div>
+
+                    <div class="cal-header-row">
+                        <span>Lu</span><span>Ma</span><span>Mi</span>
+                        <span>Ju</span><span>Vi</span><span>S&#225;</span><span>Do</span>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+
+                    <!-- Leyenda -->
+                    <div class="cal-legend">
+                        <span class="cal-legend-item">
+                            <span class="cal-legend-dot" style="background:#d1fae5;"></span>Seleccionado
+                        </span>
+                        <span class="cal-legend-item">
+                            <span class="cal-legend-dot" style="background:#fee2e2;"></span>Ocupado
+                        </span>
+                        <span class="cal-legend-item">
+                            <span class="cal-legend-dot" style="background:var(--color-forest);"></span>Entrada / Salida
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ══ Formulario ════════════════════════════ -->
+                <!--
+                    th:action apunta a POST /reservas (mapeado en ReservaViewController)
+                    th:object vincula el modelo "reservaForm" (ReservaRequestDTO)
+                    Los name de los inputs coinciden exactamente con los campos del DTO:
+                      fechaInicio, fechaFin, numPersonas, observaciones,
+                      nombreCliente, apellidosCliente, emailCliente, telefonoCliente
+                -->
+                <form class="form-card" th:action="@{/reservas}" th:object="${reservaForm}" method="post"
+                    id="reservaForm">
+
+                    <h3 class="h3" style="margin-bottom:1.5rem;">Solicitar Reserva</h3>
+
+                    <!-- Fechas — inputs visuales (readonly) + inputs ocultos para el submit -->
+                    <div class="form-grid2">
+                        <div class="fg">
+                            <label class="flabel" for="displayFechaInicio">
+                                <span class="material-symbols-outlined"
+                                    style="font-size:0.9rem;vertical-align:middle;">calendar_today</span>
+                                Entrada
+                            </label>
+                            <div class="finput" id="displayFechaInicio"
+                                style="pointer-events:none;background:var(--color-bg-sand);color:var(--color-text-muted);">
+                                Seleccionar en el calendario
+                            </div>
+                            <!-- Input oculto — lo rellena el JS del calendario -->
+                            <input type="date" id="fechaInicio" name="fechaInicio" th:value="*{fechaInicio}"
+                                style="display:none;" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('fechaInicio')}"
+                                th:errors="*{fechaInicio}"></span>
+                        </div>
+                        <div class="fg">
+                            <label class="flabel" for="displayFechaFin">
+                                <span class="material-symbols-outlined"
+                                    style="font-size:0.9rem;vertical-align:middle;">calendar_today</span>
+                                Salida
+                            </label>
+                            <div class="finput" id="displayFechaFin"
+                                style="pointer-events:none;background:var(--color-bg-sand);color:var(--color-text-muted);">
+                                Seleccionar en el calendario
+                            </div>
+                            <!-- Input oculto — lo rellena el JS del calendario -->
+                            <input type="date" id="fechaFin" name="fechaFin" th:value="*{fechaFin}"
+                                style="display:none;" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('fechaFin')}"
+                                th:errors="*{fechaFin}"></span>
+                        </div>
+                    </div>
+                    </br>
+                    <!-- Datos personales -->
+                    <div class="form-grid2">
+                        <div class="fg">
+                            <label class="flabel" for="nombreCliente">Nombre</label>
+                            <input class="finput" type="text" id="nombreCliente" name="nombreCliente"
+                                th:value="*{nombreCliente}" placeholder="Tu nombre" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('nombreCliente')}"
+                                th:errors="*{nombreCliente}"></span>
+                        </div>
+                        <div class="fg">
+                            <label class="flabel" for="apellidosCliente">Apellidos</label>
+                            <input class="finput" type="text" id="apellidosCliente" name="apellidosCliente"
+                                th:value="*{apellidosCliente}" placeholder="Tus apellidos" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('apellidosCliente')}"
+                                th:errors="*{apellidosCliente}"></span>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="form-grid2">
+                        <div class="fg">
+                            <label class="flabel" for="emailCliente">Email</label>
+                            <input class="finput" type="email" id="emailCliente" name="emailCliente"
+                                th:value="*{emailCliente}" placeholder="tu@email.com" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('emailCliente')}"
+                                th:errors="*{emailCliente}"></span>
+                        </div>
+                        <div class="fg">
+                            <label class="flabel" for="telefonoCliente">Teléfono</label>
+                            <input class="finput" type="tel" id="telefonoCliente" name="telefonoCliente"
+                                th:value="*{telefonoCliente}" placeholder="612345678" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('telefonoCliente')}"
+                                th:errors="*{telefonoCliente}"></span>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="form-grid2">
+                        <div class="fg">
+                            <label class="flabel" for="numPersonas">Nº personas</label>
+                            <input class="finput" type="number" id="numPersonas" name="numPersonas"
+                                th:value="*{numPersonas}" min="1" th:max="${casa.capacidad}" placeholder="2" required>
+                            <span class="ferror" th:if="${#fields.hasErrors('numPersonas')}"
+                                th:errors="*{numPersonas}"></span>
+                        </div>
+                        <div class="fg">
+                            <label class="flabel" for="observaciones">Observaciones</label>
+                            <input class="finput" type="text" id="observaciones" name="observaciones"
+                                th:value="*{observaciones}" placeholder="Alergias, peticiones...">
+                        </div>
+                    </div>
+
+                    <!-- Resumen de precio (actualizado por JS) — dentro del form, visible si no hay sidebar -->
+                    </br>
+                    <div id="priceBox" class="price-box" style="display:none;margin-bottom:1rem;">
+                        <span id="priceText"></span>
+                    </div>
+                    <div id="warnBox"
+                        style="display:none;background:#fef3c7;border:1px solid #fcd34d;border-radius:var(--radius-md);padding:0.75rem 1rem;margin-bottom:1rem;color:#92400e;font-size:0.875rem;">
+                        <span id="warnText"></span>
+                    </div>
+
+                    <!-- Alert inline para errores JS (sustituye a alert()) -->
+                    <div id="inlineAlert"
+                        style="display:none;border-radius:var(--radius-md);padding:0.75rem 1rem;font-size:0.875rem;font-weight:500;margin-bottom:1rem;align-items:center;gap:0.5rem;">
+                    </div>
+                    </br>
+                    <button type="submit" id="btnReservar" class="btn btn-secondary btn-full btn-lg">
+                        Proceder al checkout
+                    </button>
+                </form>
+            </div>
+
+            <!-- ══ Sidebar tarifas ════════════════════════════ -->
+            <!--
+                Los precios se leen del objeto "casa" (CasaResumenDTO) que pasa
+                el controller, así si cambias precios en BD se reflejan aquí.
+            -->
+            <div class="col-span-4">
+                <div class="card card-bg-sand" style="position:sticky;top:2rem;">
+                    <h3 class="h3" style="margin-bottom:1.5rem;">Tarifas</h3>
+
+                    <div style="margin-bottom:1.5rem;">
+                        <h4
+                            style="font-size:.8rem;color:var(--color-text-muted);text-transform:uppercase;margin-bottom:.5rem;">
+                            Viernes y Sábado
+                        </h4>
+                        <div style="font-size:2rem;font-weight:800;">
+                            <span th:text="${casa.precioFinDeSemana}">220</span> &#8364;
+                            <span style="font-size:1rem;color:var(--color-text-muted);font-weight:400;">/noche</span>
+                        </div>
+                    </div>
+
+                    <hr style="border:0;border-top:1px solid #d6d3d1;margin:1.25rem 0;">
+
+                    <div style="margin-bottom:1.5rem;">
+                        <h4
+                            style="font-size:.8rem;color:var(--color-text-muted);text-transform:uppercase;margin-bottom:.5rem;">
+                            Resto de días
+                        </h4>
+                        <div style="font-size:2rem;font-weight:800;">
+                            <span th:text="${casa.precioEntreSemana}">150</span> &#8364;
+                            <span style="font-size:1rem;color:var(--color-text-muted);font-weight:400;">/noche</span>
+                        </div>
+                    </div>
+
+                    <hr style="border:0;border-top:1px solid #d6d3d1;margin:1.25rem 0;">
+
+                    <ul style="font-size:.875rem;list-style:none;padding:0;margin:0;line-height:2.1;">
+                        <li>&#10004; Mínimo
+                            <span th:text="${casa.minimoNoches}">2</span> noches
+                        </li>
+                        <li>&#10004; Hasta
+                            <span th:text="${casa.capacidad}">8</span> personas
+                        </li>
+                        <li>&#10004; Pago seguro con Stripe</li>
+                        <li>&#10004; Confirmación por email</li>
+                    </ul>
+
+                    <hr style="border:0;border-top:1px solid #d6d3d1;margin:1.25rem 0;">
+
+                    <!-- Resumen dinámico de la reserva (visible solo cuando hay fechas válidas) -->
+                    <div id="reservaSidebar"
+                        style="display:none;background:var(--color-forest-light);border-radius:var(--radius-md);padding:1rem;">
+                        <p
+                            style="font-size:0.8rem;color:var(--color-text-muted);text-transform:uppercase;margin-bottom:0.75rem;font-weight:700;">
+                            Tu Reserva
+                        </p>
+                        <div style="font-size:0.875rem;display:flex;flex-direction:column;gap:0.4rem;">
+                            <div style="display:flex;justify-content:space-between;">
+                                <span>Entrada:</span>
+                                <span id="sidebarFechaInicio" style="font-weight:600;"></span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;">
+                                <span>Salida:</span>
+                                <span id="sidebarFechaFin" style="font-weight:600;"></span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;">
+                                <span>Noches:</span>
+                                <span id="sidebarNoches" style="font-weight:600;"></span>
+                            </div>
+                        </div>
+                        <hr style="border:0;border-top:1px solid #d6d3d1;margin:0.75rem 0;">
+                        <!-- Total (visible si cumple mínimo) -->
+                        <div id="sidebarTotal"
+                            style="display:none;display:flex;justify-content:space-between;align-items:baseline;">
+                            <span style="font-size:0.875rem;">Total estimado:</span>
+                            <span id="sidebarTotalPrecio"
+                                style="font-size:1.5rem;font-weight:800;color:var(--color-forest);"></span>
+                        </div>
+                        <!-- Aviso mínimo noches (visible si no cumple mínimo) -->
+                        <div id="sidebarWarn"
+                            style="display:none;font-size:0.8rem;color:var(--color-secondary);font-weight:600;"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/reservas.js}"></script>
+</body>
+
+</html>

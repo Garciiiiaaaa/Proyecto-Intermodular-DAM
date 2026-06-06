@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>-->
+
+<body>
+    <footer th:fragment="footer" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 1rem; color: #fff;">
+                         <img th:src="@{/images/favicon.PNG}">
+                        El Pájaro Verde
+                    </div>
+                    <p style="font-size: 0.875rem; color: #a8a29e; line-height: 1.6;">Turismo rural con encanto en el
+                        corazón de Valladolid. Un refugio de paz y naturaleza.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explorar</h4>
+                    <ul>
+                        <li><a th:href="@{/casa}">La Casa</a></li>
+                        <li><a th:href="@{/entorno}">Entorno</a></li>
+                        <li><a th:href="@{/fotos}">Galería</a></li>
+                        <li><a th:href="@{/reservas}">Reservar</a></li>
+						
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>Fompedraza, Valladolid</li>
+                        <li>+34 600 000 000</li>
+                        <li>casarural@elpajaroverde.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#"
+                            style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 0.5rem;"><span
+                                class="material-symbols-outlined">photo_camera</span></a>
+                        <a href="#"
+                            style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 0.5rem;"><span
+                                class="material-symbols-outlined">public</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 El Pájaro Verde. Todos los derechos reservados.</p>
+                <div style="display: flex; gap: 1.5rem;">
+                    <a href="#">Aviso Legal</a>
+                    <a href="#">Política de Privacidad</a>
+					<a th:href="@{/auth/login}">Login</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

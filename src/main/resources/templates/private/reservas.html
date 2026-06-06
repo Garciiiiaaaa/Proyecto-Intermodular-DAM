@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas – El Pájaro Verde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('reservas')}"></div>
+
+        <main class="admin-main">
+
+            <div class="admin-page-header">
+                <h1>Reservas</h1>
+                <p class="text-muted" th:text="${#lists.size(reservas)} + ' en total'">0 en total</p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <div class="admin-table-header">
+                    <h2>Todas las reservas</h2>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Entrada</th>
+                                <th>Salida</th>
+                                <th>Personas</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${reservas}">
+                                <td th:text="${r.idReserva}"></td>
+                                <td th:text="${r.cliente.nombre + ' ' + r.cliente.apellidos}"></td>
+                                <td th:text="${#temporals.format(r.fechaInicio, 'dd/MM/yyyy')}"></td>
+                                <td th:text="${#temporals.format(r.fechaFin,    'dd/MM/yyyy')}"></td>
+                                <td th:text="${r.numPersonas}"></td>
+                                <td th:text="${#numbers.formatDecimal(r.precioTotal, 0, 'POINT', 2, 'COMMA')} + ' €'">
+                                </td>
+                                <td>
+                                    <span th:if="${r.estado.name() == 'CONFIRMADA'}" class="badge badge-confirm">
+                                        <span class="material-symbols-outlined"
+                                            style="font-size:0.7rem;">check</span>Confirmada
+                                    </span>
+                                    <span th:if="${r.estado.name() == 'PENDIENTE'}" class="badge badge-pending">
+                                        <span class="material-symbols-outlined"
+                                            style="font-size:0.7rem;">schedule</span>Pendiente
+                                    </span>
+                                    <span th:if="${r.estado.name() == 'CANCELADA'}" class="badge badge-cancel">
+                                        <span class="material-symbols-outlined"
+                                            style="font-size:0.7rem;">cancel</span>Cancelada
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(reservas)}">
+                                <td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:2rem;">
+                                    No hay reservas registradas
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

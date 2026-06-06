@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes – El Pájaro Verde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+
+
+    <div class="admin-wrapper">
+
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('mensajes')}"></div>
+
+        <main class="admin-main">
+
+            <div class="admin-page-header">
+                <h1>Mensajes</h1>
+                <p class="text-muted" th:text="${mensajesNoLeidos} + ' sin leer'">0 sin leer</p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <div class="admin-table-header">
+                    <h2>Bandeja de entrada</h2>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Estado</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Mensaje</th>
+                                <th>Fecha</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="m : ${mensajes}" th:class="${!m.leido} ? 'unread' : ''">
+                                <td>
+                                    <span th:if="${!m.leido}" class="badge badge-unread">Nuevo</span>
+                                    <span th:if="${m.leido}" class="badge badge-read">Leído</span>
+                                </td>
+                                <td th:text="${m.nombre}"></td>
+                                <td>
+                                    <a th:href="'mailto:' + ${m.email}" th:text="${m.email}"
+                                        style="color:var(--color-forest);"></a>
+                                </td>
+
+                                <td style="max-width:280px;">
+                                    <span th:text="${#strings.abbreviate(m.contenido, 80)}"></span>
+                                </td>
+                                <td th:text="${#temporals.format(m.fechaEnvio, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td>
+                                    <form th:if="${!m.leido}"
+                                        th:action="@{/private/mensajes/{id}/leer(id=${m.idMensaje})}" method="post">
+                                        <button type="submit" class="btn"
+                                            style="font-size:0.75rem;padding:0.3rem 0.75rem;background:var(--color-forest-light);color:var(--color-forest);border:none;cursor:pointer;border-radius:var(--radius-md);">
+                                            <span class="material-symbols-outlined"
+                                                style="font-size:0.85rem;vertical-align:middle;">mark_email_read</span>
+                                            Leído
+                                        </button>
+                                    </form>
+                                    <span th:if="${m.leido}" class="text-muted" style="font-size:0.8rem;">—</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(mensajes)}">
+                                <td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:2rem;">
+                                    No hay mensajes
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

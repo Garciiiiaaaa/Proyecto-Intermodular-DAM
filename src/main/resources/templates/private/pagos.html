@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos – El Pájaro Verde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+
+
+    <div class="admin-wrapper">
+
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('pagos')}"></div>
+
+        <main class="admin-main">
+
+            <div class="admin-page-header">
+                <h1>Pagos</h1>
+                <p class="text-muted">
+                    Total ingresos:
+                    <strong th:text="${#numbers.formatDecimal(totalIngresos, 0, 'POINT', 2, 'COMMA')} + ' €'"
+                        style="color:var(--color-forest);">0 €</strong>
+                </p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <div class="admin-table-header">
+                    <h2>Historial de pagos</h2>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Reserva</th>
+                                <th>Importe</th>
+                                <th>Método</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="p : ${pagos}">
+                                <td th:text="${p.idPago}"></td>
+                                <td th:text="${p.reserva.cliente.nombre + ' ' + p.reserva.cliente.apellidos}"></td>
+                                <td>
+                                    <span th:text="'#' + ${p.reserva.idReserva}"
+                                        style="font-family:monospace;font-size:0.85rem;"></span>
+                                </td>
+                                <td style="font-weight:700;"
+                                    th:text="${#numbers.formatDecimal(p.importe, 0, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                                <td th:text="${p.metodoPago != null ? p.metodoPago : '—'}"></td>
+                                <td th:text="${#temporals.format(p.fechaPago, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td>
+                                    <span th:if="${p.estado.name() == 'COMPLETADO'}"
+                                        class="badge badge-paid">Completado</span>
+                                    <span th:if="${p.estado.name() == 'PENDIENTE'}"
+                                        class="badge badge-pending">Pendiente</span>
+                                    <span th:if="${p.estado.name() == 'FALLIDO'}"
+                                        class="badge badge-cancel">Fallido</span>
+                                    <span th:if="${p.estado.name() == 'REEMBOLSADO'}"
+                                        class="badge badge-refund">Reembolsado</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(pagos)}">
+                                <td colspan="7" style="text-align:center;color:var(--color-text-muted);padding:2rem;">
+                                    No hay pagos registrados
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valoración – El Pájaro Verde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <style>
+        .star-group { display:flex; gap:.5rem; justify-content:center; margin:1.5rem 0; }
+        .star-btn {
+            background:none; border:none; font-size:2.5rem; cursor:pointer;
+            filter:grayscale(1); transition:filter .15s, transform .15s;
+        }
+        .star-btn:hover, .star-btn.active { filter:none; transform:scale(1.15); }
+        .star-input { display:none; }
+        textarea.form-input { resize:vertical; min-height:100px; font-family:inherit; }
+    </style>
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <main class="container" style="padding:5rem 1rem;display:flex;justify-content:center;">
+        <div style="max-width:520px;width:100%;">
+
+            <!-- Token inválido -->
+            <div th:if="${error}" style="text-align:center;">
+                <div style="font-size:3.5rem;margin-bottom:1rem;">🔒</div>
+                <h1 class="h1" style="margin-bottom:1rem;">Enlace no válido</h1>
+                <p style="color:#57534e;" th:text="${error}"></p>
+                <a th:href="@{/}" class="btn btn-secondary" style="display:inline-block;margin-top:1.5rem;">Volver al inicio</a>
+            </div>
+
+            <!-- Ya valorada -->
+            <div th:if="${yaValorada}" style="text-align:center;">
+                <div style="font-size:3.5rem;margin-bottom:1rem;">⭐</div>
+                <h1 class="h1" style="margin-bottom:1rem;">¡Ya nos has valorado!</h1>
+                <p style="color:#57534e;">Gracias por tu opinión. Nos ayuda a mejorar.</p>
+                <a th:href="@{/}" class="btn btn-secondary" style="display:inline-block;margin-top:1.5rem;">Volver al inicio</a>
+            </div>
+
+            <!-- Éxito tras enviar -->
+            <div th:if="${exito}" style="text-align:center;">
+                <div style="font-size:3.5rem;margin-bottom:1rem;">🎉</div>
+                <h1 class="h1" style="margin-bottom:1rem;">¡Gracias por tu valoración!</h1>
+                <p style="color:#57534e;">Tu opinión es muy importante para nosotros.</p>
+                <a th:href="@{/}" class="btn btn-secondary" style="display:inline-block;margin-top:1.5rem;">Volver al inicio</a>
+            </div>
+
+            <!-- Formulario de valoración -->
+            <div th:if="${reserva != null and !#bools.isTrue(yaValorada) and !#bools.isTrue(exito)}">
+                <div style="text-align:center;margin-bottom:2rem;">
+                    <div style="font-size:3rem;margin-bottom:1rem;">🌿</div>
+                    <h1 class="h1" style="margin-bottom:.5rem;">¿Cómo fue tu estancia?</h1>
+                    <p style="color:#57534e;">
+                        <span th:text="${reserva.cliente.nombre}"></span>, cuéntanos tu experiencia
+                        del <span th:text="${reserva.fechaInicio}"></span> al <span th:text="${reserva.fechaFin}"></span>.
+                    </p>
+                </div>
+
+                <!-- Error flash -->
+                <div th:if="${error}" style="background:#fee2e2;border-radius:10px;padding:1rem;margin-bottom:1rem;color:#991b1b;" th:text="${error}"></div>
+
+                <form th:action="@{/valoracion/{token}(token=${token})}" method="post"
+                      style="background:#fff;border:1px solid #e5e3de;border-radius:16px;padding:2rem;">
+
+                    <!-- Estrellas -->
+                    <div style="text-align:center;">
+                        <p style="font-weight:700;margin-bottom:.5rem;">Puntuación</p>
+                        <div class="star-group" id="starGroup">
+                            <button type="button" class="star-btn" data-val="1">⭐</button>
+                            <button type="button" class="star-btn" data-val="2">⭐</button>
+                            <button type="button" class="star-btn" data-val="3">⭐</button>
+                            <button type="button" class="star-btn" data-val="4">⭐</button>
+                            <button type="button" class="star-btn" data-val="5">⭐</button>
+                        </div>
+                        <input type="hidden" name="puntuacion" id="puntuacion" required>
+                        <p id="starLabel" style="font-size:.85rem;color:#57534e;min-height:1.2em;"></p>
+                    </div>
+
+                    <!-- Comentario -->
+                    <div style="margin-top:1.5rem;">
+                        <label class="form-label" for="comentario">Comentario (opcional)</label>
+                        <textarea class="form-input" id="comentario" name="comentario" rows="4"
+                                  placeholder="Cuéntanos qué te gustó o cómo podríamos mejorar..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary btn-full btn-lg" style="margin-top:1.5rem;">
+                        Enviar valoración
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="fragments/footer :: footer"></div>
+
+    <script>
+    (function () {
+        const labels = ['', 'Muy mala 😞', 'Regular 😐', 'Buena 😊', 'Muy buena 😄', '¡Excelente! 🤩'];
+        const stars   = document.querySelectorAll('.star-btn');
+        const input   = document.getElementById('puntuacion');
+        const label   = document.getElementById('starLabel');
+
+        if (!stars.length) return;
+
+        stars.forEach(btn => {
+            btn.addEventListener('mouseover', () => highlight(+btn.dataset.val));
+            btn.addEventListener('mouseout',  () => highlight(+(input.value || 0)));
+            btn.addEventListener('click', () => {
+                input.value = btn.dataset.val;
+                highlight(+btn.dataset.val);
+            });
+        });
+
+        function highlight(val) {
+            stars.forEach(b => b.classList.toggle('active', +b.dataset.val <= val));
+            label.textContent = val ? labels[val] : '';
+        }
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <header th:fragment="header" class="site-header">
+        <div class="container header-inner">
+            <a th:href="@{/}" class="logo">
+                <img th:src="@{/images/favicon.PNG}">
+                El Pájaro Verde
+            </a>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a th:href="@{/}" class="nav-link">Inicio</a></li>
+                    <li><a th:href="@{/descubre}" class="nav-link">La Casa</a></li>
+                    <li><a th:href="@{/fotos}" class="nav-link">Galería</a></li>
+                    <li><a th:href="@{/reservas}" class="nav-link">Reservar</a></li>
+                    <li><a th:href="@{/contacto}" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+               
+            </div>
+
+            <button class="mobile-toggle" id="mobile-toggle">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+
+        <nav class="mobile-menu" id="mobile-menu">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/descubre}">La Casa</a>
+            <a th:href="@{/fotos}">Galería</a>
+            <a th:href="@{/reservas}">Reservar</a>
+            <a th:href="@{/contacto}">Contacto</a>
+        </nav>
+    </header>
+</body>
+
+</html>

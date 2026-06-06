@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - El Pájaro Verde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+    <!--HEADER-->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="container" style="padding: 4rem 1rem;">
+        <div style="max-width: 800px; margin-bottom: 3rem;">
+            <h1 class="h1" style="margin-bottom: 1rem;">Estamos aquí para ayudarte</h1>
+            <p class="text-muted" style="font-size: 1.125rem;">¿Tienes dudas sobre la casa o el entorno? Escríbenos.</p>
+        </div>
+
+        <div class="grid-12">
+            <!-- Contact Info & Form -->
+            <div class="col-span-5" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="card">
+                    <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 1.5rem;">Información Directa</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center;">
+                        <div class="card-icon" style="width: 2.5rem; height: 2.5rem; margin: 0;"><span
+                                class="material-symbols-outlined">call</span></div>
+                        <div>
+                            <p
+                                style="font-size: 0.75rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">
+                                Teléfono</p>
+                            <a href="tel:+34600000000" style="font-weight: 600;">+34 600 000 000</a>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center;">
+                        <div class="card-icon" style="width: 2.5rem; height: 2.5rem; margin: 0;"><span
+                                class="material-symbols-outlined">mail</span></div>
+                        <div>
+                            <p
+                                style="font-size: 0.75rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">
+                                Email</p>
+                            <a href="mailto:hola@elpajaroverde.com" style="font-weight: 600;">hola@elpajaroverde.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 1.5rem;">Envíanos un mensaje</h3>
+                    <form th:action="@{/contacto}" method="post" th:object="${mensajeForm}">
+                        <div class="form-group">
+                            <label class="form-label" for="nombre">Nombre</label>
+                            <input type="text" id="nombre" class="form-input" placeholder="Tu nombre"
+                                th:field="*{nombre}">
+                            <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"
+                                style="font-size:0.8rem;color:#991b1b;margin-top:0.25rem;display:block;"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" id="email" class="form-input" placeholder="tu@email.com"
+                                th:field="*{email}">
+                            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"
+                                style="font-size:0.8rem;color:#991b1b;margin-top:0.25rem;display:block;"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contenido">Mensaje</label>
+                            <textarea id="contenido" rows="4" class="form-textarea"
+                                placeholder="¿Cómo podemos ayudarte?" th:field="*{contenido}"></textarea>
+                            <span th:if="${#fields.hasErrors('contenido')}" th:errors="*{contenido}"
+                                style="font-size:0.8rem;color:#991b1b;margin-top:0.25rem;display:block;"></span>
+                        </div>
+
+                        <!-- Mensaje de éxito -->
+                        <div th:if="${param.enviado}"
+                            style="background:var(--color-forest-light);border:1px solid var(--color-forest-muted);border-radius:var(--radius-md);padding:0.75rem 1rem;margin-bottom:1rem;color:var(--color-forest);font-size:0.875rem;font-weight:500;display:flex;align-items:center;gap:0.5rem;">
+                            <span class="material-symbols-outlined" style="font-size:1rem;">check_circle</span>
+                            Mensaje enviado correctamente. Te responderemos pronto.
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="col-span-7">
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.666710486001!2d-4.143611023456789!3d41.53123456789012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd47098765432109%3A0xabcdef1234567890!2sFompedraza%2C%20Valladolid!5e0!3m2!1sen!2ses!4v1700000000000!5m2!1sen!2ses"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="fragments/footer :: footer"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

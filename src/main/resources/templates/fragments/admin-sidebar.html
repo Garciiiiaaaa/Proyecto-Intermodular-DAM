@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <aside th:fragment="sidebar(activePage)" class="admin-sidebar">
+
+        <div style="padding:0 1rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.08);">
+            <a th:href="@{/}" class="logo" style="color:var(--color-text-light);font-size:0.95rem;">
+                <img th:src="@{/images/favicon.PNG}" style="width:28px;height:28px;">
+                El Pájaro Verde
+            </a>
+            <p style="font-size:0.7rem;color:var(--color-forest-muted);margin-top:0.4rem;padding-left:0.1rem;">Panel de
+                Administración</p>
+        </div>
+
+        <div style="padding:0.5rem 1rem 0;">
+
+            <p class="admin-sidebar-label">General</p>
+
+            <div class="admin-sidebar-section">
+                <a th:href="@{/private/dashboard}"
+                    th:class="'admin-nav-link' + (${activePage == 'dashboard'} ? ' active' : '')">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+            </div>
+
+            <p class="admin-sidebar-label">Gestión</p>
+
+            <div class="admin-sidebar-section">
+                <a th:href="@{/private/reservas}"
+                    th:class="'admin-nav-link' + (${activePage == 'reservas'} ? ' active' : '')">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    Reservas
+                </a>
+            </div>
+
+            <div class="admin-sidebar-section">
+                <a th:href="@{/private/clientes}"
+                    th:class="'admin-nav-link' + (${activePage == 'clientes'} ? ' active' : '')">
+                    <span class="material-symbols-outlined">group</span>
+                    Clientes
+                </a>
+            </div>
+
+            <div class="admin-sidebar-section">
+                <a th:href="@{/private/pagos}"
+                    th:class="'admin-nav-link' + (${activePage == 'pagos'} ? ' active' : '')">
+                    <span class="material-symbols-outlined">payments</span>
+                    Pagos
+                </a>
+            </div>
+
+            <div class="admin-sidebar-section">
+                <a th:href="@{/private/mensajes}"
+                    th:class="'admin-nav-link' + (${activePage == 'mensajes'} ? ' active' : '')">
+                    <span class="material-symbols-outlined">mail</span>
+                    Mensajes
+                    <span th:if="${mensajesNoLeidos != null and mensajesNoLeidos > 0}" th:text="${mensajesNoLeidos}"
+                        class="badge-count"></span>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="admin-sidebar-footer">
+            <form th:action="@{/auth/logout}" method="post">
+                <button type="submit" class="admin-nav-link"
+                    style="width:100%;background:none;border:none;cursor:pointer;text-align:left;">
+                    <span class="material-symbols-outlined">logout</span>
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+
+    </aside>
+</body>
+
+</html>

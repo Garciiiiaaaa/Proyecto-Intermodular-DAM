@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Galería – El Pájaro Verde</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" th:href="@{/css/base.css}">
+	<link rel="stylesheet" th:href="@{/css/layout.css}">
+	<link rel="stylesheet" th:href="@{/css/components.css}">
+	<link rel="stylesheet" th:href="@{/css/galeria.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}"></div>
+
+	<main>
+		<section class="hero hero-sm" th:style="|background-image: url('@{/images/Exterior1.PNG}')|">
+			<div class="hero-overlay"></div>
+			<div class="hero-content">
+				<span class="hero-tag">Fotografías</span>
+				<h1 class="h1" style="font-size:3rem;margin-bottom:1rem;">Galería de Imágenes</h1>
+				<p style="font-size:1.125rem;">Cada rincón de El Pájaro Verde, tal y como es.</p>
+			</div>
+		</section>
+
+		<section class="container" style="padding-top:3.5rem;padding-bottom:6rem;">
+			<div class="gallery-grid" id="galleryGrid">
+
+				<div class="gallery-item tall" data-index="0">
+					<img th:src="@{/images/Exterior1.PNG}" alt="Fachada principal de El Pájaro Verde">
+				</div>
+				<div class="gallery-item" data-index="1">
+					<img th:src="@{/images/Exterior2.PNG}" alt="Jardín exterior">
+				</div>
+				<div class="gallery-item" data-index="1">
+					<img th:src="@{/images/Exterior3.PNG}" alt="Exterior">
+				</div>
+				<div class="gallery-item" data-index="1">
+					<img th:src="@{/images/Exterior4.PNG}" alt="Exterior">
+				</div>
+				<div class="gallery-item" data-index="1">
+					<img th:src="@{/images/Exterior5.PNG}" alt="Exterior">
+				</div>
+				<div class="gallery-item" data-index="1">
+					<img th:src="@{/images/Exterior6.PNG}" alt="Exterior">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Sala1.PNG}" alt="Casa">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Sala2.PNG}" alt="Casa">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Sala3.PNG}" alt="Casa">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Salon1.PNG}" alt="Salon">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Salon2.PNG}" alt="Salon">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Salon3.PNG}" alt="Salon">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Salon4.PNG}" alt="Salon">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Salon5.PNG}" alt="Salon">
+				</div>
+				<div class="gallery-item" data-index="2">
+					<img th:src="@{/images/Habitacion1.PNG}" alt="Habitación doble 1">
+				</div>
+				<div class="gallery-item" data-index="3">
+					<img th:src="@{/images/Habitacion2.PNG}" alt="Habitación doble 2">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Habitacion3.PNG}" alt="Habitación doble 3">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Habitacion4.PNG}" alt="Habitación doble 4">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Habitacion5.PNG}" alt="Habitación doble 5">
+				</div>
+				<div class="gallery-item" data-index="5">
+					<img th:src="@{/images/Habitacion6.PNG}" alt="Habitación doble 6">
+				</div>
+				<div class="gallery-item" data-index="9">
+					<img th:src="@{/images/Cocina1.PNG}" alt="Cocina equipada">
+				</div>
+				<div class="gallery-item" data-index="10">
+					<img th:src="@{/images/Cocina2.PNG}" alt="Cocina abierta">
+				</div>
+				<div class="gallery-item" data-index="6">
+					<img th:src="@{/images/Baño1.PNG}" alt="Baño completo">
+				</div>
+				<div class="gallery-item" data-index="7">
+					<img th:src="@{/images/Baño2.PNG}" alt="Baño con ducha">
+				</div>
+				<div class="gallery-item" data-index="15">
+					<img th:src="@{/images/Baño3.PNG}" alt="Baño 3">
+				</div>
+				<div class="gallery-item" data-index="16">
+					<img th:src="@{/images/Baño4.PNG}" alt="Baño 4">
+				</div>
+
+
+
+			</div>
+		</section>
+	</main>
+
+	<!-- Lightbox -->
+	<div id="lightbox" role="dialog" aria-modal="true">
+		<button id="lb-close" aria-label="Cerrar">
+			<span class="material-symbols-outlined">close</span>
+		</button>
+		<button id="lb-prev" class="lb-btn" aria-label="Anterior">
+			<span class="material-symbols-outlined">chevron_left</span>
+		</button>
+		<img id="lightbox-img" src="" alt="">
+		<button id="lb-next" class="lb-btn" aria-label="Siguiente">
+			<span class="material-symbols-outlined">chevron_right</span>
+		</button>
+		<span id="lb-counter"></span>
+	</div>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<script th:src="@{/js/main.js}"></script>
+
+	<script>
+		(function () {
+			'use strict';
+
+			var items = document.querySelectorAll('.gallery-item');
+			var lb = document.getElementById('lightbox');
+			var lbImg = document.getElementById('lightbox-img');
+			var lbPrev = document.getElementById('lb-prev');
+			var lbNext = document.getElementById('lb-next');
+			var lbClose = document.getElementById('lb-close');
+			var lbCount = document.getElementById('lb-counter');
+			var current = 0;
+			var total = items.length;
+
+			function getSrc(index) {
+				return items[index].querySelector('img').src;
+			}
+
+			function getAlt(index) {
+				return items[index].querySelector('img').alt;
+			}
+
+			function abrir(index) {
+				current = index;
+				lbImg.src = getSrc(current);
+				lbImg.alt = getAlt(current);
+				lbCount.textContent = (current + 1) + ' / ' + total;
+				lb.classList.add('open');
+				document.body.style.overflow = 'hidden';
+			}
+
+			function cerrar() {
+				lb.classList.remove('open');
+				document.body.style.overflow = '';
+				lbImg.src = '';
+			}
+
+			function anterior() {
+				current = (current - 1 + total) % total;
+				lbImg.src = getSrc(current);
+				lbImg.alt = getAlt(current);
+				lbCount.textContent = (current + 1) + ' / ' + total;
+			}
+
+			function siguiente() {
+				current = (current + 1) % total;
+				lbImg.src = getSrc(current);
+				lbImg.alt = getAlt(current);
+				lbCount.textContent = (current + 1) + ' / ' + total;
+			}
+
+			// Click en cada imagen
+			for (var i = 0; i < items.length; i++) {
+				(function (idx) {
+					items[idx].addEventListener('click', function () {
+						abrir(idx);
+					});
+				})(i);
+			}
+
+			lbClose.addEventListener('click', cerrar);
+			lbPrev.addEventListener('click', anterior);
+			lbNext.addEventListener('click', siguiente);
+
+			// Cerrar al hacer click fuera de la imagen
+			lb.addEventListener('click', function (e) {
+				if (e.target === lb) {cerrar();}
+			});
+
+			// Teclado
+			document.addEventListener('keydown', function (e) {
+				if (!lb.classList.contains('open')) {return;}
+				if (e.key === 'ArrowLeft') {anterior();}
+				if (e.key === 'ArrowRight') {siguiente();}
+				if (e.key === 'Escape') {cerrar();}
+			});
+
+		})();
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pájaro Verde - Turismo Rural</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+
+    <div th:replace="~{fragments/header :: header}"></div>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" th:style="|background-image: url('@{/images/Exterior2.PNG}')|">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Turismo Rural • España</span>
+                <h1 class="h1" style="font-size: 3.5rem; margin-bottom: 1.5rem;">Tu refugio rural en<br>plena naturaleza
+                </h1>
+                <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">Descanso, familia y aire puro en un
+                    entorno inolvidable donde el tiempo se detiene.</p>
+                <a th:href="@{/reservas}" class="btn btn-secondary btn-lg">
+                    Reservar Ahora <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+		</br></br>
+        <!-- Features Section -->
+        <section class="container" style="padding-bottom: 6rem;">
+            <div class="grid-12">
+                <div class="col-span-5">
+                    <div
+                        style="display: flex; align-items: center; gap: 0.5rem; color: var(--color-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">
+                        <span style="width: 30px; height: 2px; background: currentColor;"></span>
+                        Bienvenido a casa
+                    </div>
+                    <h2 class="section-title">Un espacio para desconectar</h2>
+                    <p class="text-muted" style="margin-bottom: 1.5rem;">El Pájaro Verde es más que una casa rural; es
+                        un espacio pensado para que familias y amigos reconecten sin distracciones. Disfruta de la
+                        calidez de nuestra chimenea, la comida casera en nuestra cocina abierta y la inmensa libertad de
+                        nuestro jardín privado.</p>
+                    <a th:href="@{/casa}"
+                        style="color: var(--color-primary); font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        Descubre la historia <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="col-span-7 grid-2" style="gap: 1.5rem; align-content: flex-start;">
+                    <div class="card card-bg-sand">
+                        <div class="card-icon"><span class="material-symbols-outlined">groups</span></div>
+                        <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Capacidad 8 personas</h3>
+                        <p class="text-muted" style="font-size: 0.875rem;">Cuatro habitaciones dobles diseñadas para el
+                            descanso total de dos familias.</p>
+                    </div>
+                    <div class="card card-bg-sand">
+                        <div class="card-icon"><span class="material-symbols-outlined">fireplace</span></div>
+                        <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Chimenea de leña</h3>
+                        <p class="text-muted" style="font-size: 0.875rem;">El corazón del salón para las largas charlas
+                            en las noches de invierno.</p>
+                    </div>
+                    <div class="card card-bg-sand"
+                        style="grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem;">
+                        <div class="card-icon" style="flex-shrink: 0; margin-bottom: 0;"><span
+                                class="material-symbols-outlined">yard</span></div>
+                        <div>
+                            <h3 class="h3" style="font-size: 1.25rem; margin-bottom: 0.5rem;">Jardín privado de 300m²
+                            </h3>
+                            <p class="text-muted" style="font-size: 0.875rem;">Césped natural, árboles frutales y
+                                barbacoa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Valoraciones Section -->
+        <section style="background:var(--color-bg-sand); padding:5rem 0;">
+            <div class="container">
+
+                <div style="text-align:center; margin-bottom:3rem;">
+                    <div
+                        style="display:inline-flex;align-items:center;gap:0.5rem;color:var(--color-primary);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">
+                        <span style="width:30px;height:2px;background:currentColor;"></span>
+                        Opiniones reales
+                        <span style="width:30px;height:2px;background:currentColor;"></span>
+                    </div>
+                    <h2 class="section-title" style="margin-bottom:0.5rem;">Lo que dicen nuestros huéspedes</h2>
+                    <p class="text-muted">Experiencias vividas en El Pájaro Verde</p>
+                </div>
+
+                <div th:if="${not #lists.isEmpty(valoraciones)}" class="grid-3">
+                    <div th:each="v : ${valoraciones}" class="card"
+                        style="display:flex;flex-direction:column;gap:1rem;">
+
+                        <!-- Estrellas -->
+                        <div style="display:flex;gap:0.2rem;">
+                            <span th:each="i : ${#numbers.sequence(1, 5)}" class="material-symbols-outlined" th:attr="style=${i <= v.puntuacion}
+                              ? 'font-size:1.1rem;color:var(--color-primary);font-variation-settings:\'FILL\' 1'
+                              : 'font-size:1.1rem;color:var(--border-color);font-variation-settings:\'FILL\' 0'">
+                                star
+                            </span>
+                        </div>
+
+                        <!-- Comentario -->
+                        <p style="font-size:0.9rem;line-height:1.6;color:var(--color-text-main);flex:1;"
+                            th:text="${v.comentario != null ? v.comentario : 'Sin comentario'}"></p>
+
+                        <!-- Autor -->
+                        <div
+                            style="display:flex;align-items:center;gap:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border-color);">
+                            <div
+                                style="width:36px;height:36px;border-radius:50%;background:var(--color-forest-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <span class="material-symbols-outlined"
+                                    style="font-size:1.1rem;color:var(--color-forest);">person</span>
+                            </div>
+                            <div>
+                                <p style="font-weight:700;font-size:0.875rem;" th:text="${v.reserva.cliente.nombre}">
+                                </p>
+                                <p class="text-muted" style="font-size:0.75rem;"
+                                    th:text="${#temporals.format(v.fecha, 'MMMM yyyy')}"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Sin valoraciones aún -->
+                <div th:if="${#lists.isEmpty(valoraciones)}"
+                    style="text-align:center;padding:3rem;color:var(--color-text-muted);">
+                    <span class="material-symbols-outlined"
+                        style="font-size:3rem;display:block;margin-bottom:1rem;">star_border</span>
+                    <p>Sé el primero en dejar tu valoración tras tu estancia.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

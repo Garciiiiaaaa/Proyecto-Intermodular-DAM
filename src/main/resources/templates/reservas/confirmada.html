@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva confirmada – El Pájaro Verde</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="container" style="padding:6rem 1rem;display:flex;justify-content:center;">
+        <div style="max-width:560px;text-align:center;">
+            <h1 class="h1" style="margin-bottom:1rem;">¡Pago recibido!</h1>
+            <div style="margin-bottom:1.5rem;">
+                <span class="material-symbols-outlined"
+                    style="font-size:3.5rem;color:var(--color-forest);font-variation-settings:'FILL' 1;">nest_eco_leaf</span>
+            </div>
+            <p style="color:#57534e;font-size:1.05rem;line-height:1.7;margin-bottom:2rem;">
+                Tu reserva en El Pájaro Verde está siendo confirmada.<br>
+                <strong>Recibirás un email de confirmación en breve</strong> con todos los detalles.
+            </p>
+            <a th:href="@{/}" class="btn btn-secondary" style="display:inline-block;">Volver al inicio</a>
+        </div>
+    </main>
+
+    <div th:replace="fragments/footer :: footer"></div>
+</body>
+
+</html>

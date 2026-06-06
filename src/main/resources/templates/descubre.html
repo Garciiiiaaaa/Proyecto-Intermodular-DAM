@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubre - El Pájaro Verde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero hero-sm" th:style="|background-image: url('@{/images/Exterior2.PNG}')|">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-tag">La Casa y El Entorno</span>
+                <h1 class="h1" style="font-size:3rem;margin-bottom:1rem;">Descubre El Pájaro Verde</h1>
+                <p style="font-size:1.125rem;">Un refugio rural con encanto moderno donde la naturaleza marca el ritmo.
+                </p>
+            </div>
+        </section>
+
+        <!-- Barra de navegación interna sticky -->
+        <div id="descubre-nav"
+            style="position:sticky;top:var(--header-height);background:var(--color-bg-surface);border-bottom:1px solid var(--border-color);z-index:100;">
+            <div class="container">
+                <div style="display:flex;gap:0;overflow-x:auto;">
+                    <a href="#casa" class="descubre-tab" id="tab-casa"
+                        style="padding:1rem 1.5rem;font-size:0.9rem;font-weight:600;color:var(--color-text-muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;">
+                        La Casa
+                    </a>
+                    <a href="#habitaciones" class="descubre-tab" id="tab-habitaciones"
+                        style="padding:1rem 1.5rem;font-size:0.9rem;font-weight:600;color:var(--color-text-muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;">
+                        Habitaciones
+                    </a>
+                    <a href="#entorno" class="descubre-tab" id="tab-entorno"
+                        style="padding:1rem 1.5rem;font-size:0.9rem;font-weight:600;color:var(--color-text-muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;">
+                        El Entorno
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SECCIÓN CASA ═══════════════════════════════════════ -->
+        <section id="casa" style="scroll-margin-top:calc(var(--header-height) + 3rem);">
+
+            <!-- Intro -->
+            <div class="container" style="padding:4rem 0;text-align:center;max-width:800px;">
+                <span class="material-symbols-outlined text-primary"
+                    style="font-size:2.5rem;margin-bottom:1rem;">cottage</span>
+                <p style="font-size:1.25rem;line-height:1.6;">Restaurada con mimo, <span
+                        style="font-weight:700;color:var(--color-primary);">El Pájaro Verde</span> conserva sus vigas de
+                    madera originales y paredes de piedra, integrando luz natural y mobiliario de diseño. Cada rincón
+                    está
+                    pensado para la desconexión absoluta.</p>
+            </div>
+
+            <!-- El Gran Salón -->
+            <div class="container" style="padding-bottom:5rem;">
+                <div class="grid-2" style="align-items:center;gap:4rem;">
+                    <div
+                        style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">
+                        <img th:src="@{/images/Salon4.PNG}" alt="Salón principal de El Pájaro Verde">
+                    </div>
+                    <div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                            <span style="width:30px;height:2px;background:var(--color-primary);"></span>
+                            <span
+                                style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--color-primary);">Zona
+                                de estar</span>
+                        </div>
+                        <h2 class="section-title" style="font-size:2.5rem;">El Gran Salón</h2>
+                        <p class="text-muted" style="margin-bottom:2rem;">Un espacio de doble altura presidido por una
+                            imponente chimenea de leña. La luz inunda la estancia a través de los ventanales, conectando
+                            el
+                            confort interior con el paisaje exterior.</p>
+                        <div class="grid-2">
+                            <div style="display:flex;gap:0.75rem;align-items:center;">
+                                <div class="card-icon" style="width:2.5rem;height:2.5rem;margin:0;"><span
+                                        class="material-symbols-outlined">fireplace</span></div>
+                                <span style="font-weight:700;">Chimenea</span>
+                            </div>
+                            <div style="display:flex;gap:0.75rem;align-items:center;">
+                                <div class="card-icon" style="width:2.5rem;height:2.5rem;margin:0;"><span
+                                        class="material-symbols-outlined">tv</span></div>
+                                <span style="font-weight:700;">Smart TV</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cocina -->
+            <div class="container"
+                style="padding-bottom:5rem;background:var(--color-bg-sand);padding-top:4rem;max-width:100%;">
+                <div class="container">
+                    <div class="grid-2" style="align-items:center;gap:4rem;">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                                <span style="width:30px;height:2px;background:var(--color-primary);"></span>
+                                <span
+                                    style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:var(--color-primary);">Gastronomía</span>
+                            </div>
+                            <h2 class="section-title" style="font-size:2.5rem;">Cocina Equipada</h2>
+                            <p class="text-muted" style="margin-bottom:2rem;">Cocina abierta totalmente equipada para
+                                que
+                                preparar el desayuno familiar sea un placer. Frigorífico amplio, horno, microondas y
+                                todo
+                                lo que necesitas para disfrutar de la mesa en buena compañía.</p>
+                        </div>
+                        <div
+                            style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1);">
+                            <img th:src="@{/images/Cocina1.PNG}" alt="Cocina equipada de El Pájaro Verde">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SECCIÓN HABITACIONES ══════════════════════════════ -->
+        <section id="habitaciones" style="scroll-margin-top:calc(var(--header-height) + 3rem);padding:5rem 0;">
+            <div class="container">
+                <div style="text-align:center;margin-bottom:3rem;">
+                    <div
+                        style="display:inline-flex;align-items:center;gap:0.5rem;color:var(--color-primary);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">
+                        <span style="width:30px;height:2px;background:currentColor;"></span>
+                        Descanso
+                        <span style="width:30px;height:2px;background:currentColor;"></span>
+                    </div>
+                    <h2 class="section-title">Cuatro Habitaciones</h2>
+                    <p class="text-muted" style="max-width:600px;margin:0 auto;">Capacidad para 8 personas en cuatro
+                        habitaciones diseñadas para el descanso total.</p>
+                </div>
+                <div class="grid-3" style="gap:1.5rem;">
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.07);">
+                        <img th:src="@{/images/Habitacion1.PNG}" alt="Habitación doble 1">
+                    </div>
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.07);">
+                        <img th:src="@{/images/Habitacion2.PNG}" alt="Habitación doble 2">
+                    </div>
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.07);">
+                        <img th:src="@{/images/Habitacion3.PNG}" alt="Habitación doble 3">
+                    </div>
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.07);">
+                        <img th:src="@{/images/Habitacion4.PNG}" alt="Habitación principal">
+                    </div>
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.07);">
+                        <img th:src="@{/images/Habitacion5.PNG}" alt="Habitación 5">
+                    </div>
+                    <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,0.07);">
+                        <img th:src="@{/images/Habitacion6.PNG}" alt="Habitación 6">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ═══ SECCIÓN ENTORNO ════════════════════════════════════ -->
+        <section id="entorno" style="scroll-margin-top:calc(var(--header-height) + 3rem);">
+
+            <!-- Pueblo -->
+            <div class="container" style="padding:4rem 0;">
+                <div class="grid-2" style="align-items:center;gap:4rem;">
+                    <img th:src="@{/images/Comarca1.PNG}" alt="Pueblo de Fompedraza"
+                        style="border-radius:var(--radius-lg);">
+                    <div>
+                        <div
+                            style="display:flex;align-items:center;gap:0.5rem;color:var(--color-primary);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">
+                            <span style="width:30px;height:2px;background:currentColor;"></span>
+                            El Pueblo
+                        </div>
+                        <h2 class="section-title">Fompedraza:<br>Encanto Rural</h2>
+                        <p class="text-muted">Pasea por calles de piedra y descubre la arquitectura tradicional de un
+                            pueblo con
+                            historia. Aquí, el silencio es el protagonista y el ritmo lo marcan las estaciones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Naturaleza y rutas -->
+            <div style="background:var(--color-bg-sand);padding:5rem 0;">
+                <div class="container">
+                    <h2 class="h2" style="text-align:center;margin-bottom:1rem;">Naturaleza y Rutas</h2>
+                    <p class="text-muted"
+                        style="text-align:center;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;">
+                        Explora la Senda del Duero y los caminos que rodean nuestra casa.</p>
+                    <div class="grid-3">
+                        <div class="card">
+                            <div class="card-icon"><span class="material-symbols-outlined">hiking</span></div>
+                            <h3 class="h3" style="font-size:1.25rem;margin-bottom:0.5rem;">Senderismo</h3>
+                            <p class="text-muted">Rutas suaves entre valles y vi&#241;edos. Perfectas para amaneceres
+                                tranquilos.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><span class="material-symbols-outlined">directions_bike</span></div>
+                            <h3 class="h3" style="font-size:1.25rem;margin-bottom:0.5rem;">Ciclismo</h3>
+                            <p class="text-muted">Caminos habilitados para bicicleta de monta&#241;a con diferentes
+                                niveles de dificultad.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon"><span class="material-symbols-outlined">water_drop</span></div>
+                            <h3 class="h3" style="font-size:1.25rem;margin-bottom:0.5rem;">Senda del Duero</h3>
+                            <p class="text-muted">Un recorrido paralelo al r&#237;o, lleno de vida, vegetaci&#243;n y
+                                frescura.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Highlight de tabs según scroll — IntersectionObserver
+            var sections = [
+                { id: 'casa', tabId: 'tab-casa' },
+                { id: 'habitaciones', tabId: 'tab-habitaciones' },
+                { id: 'entorno', tabId: 'tab-entorno' }
+            ];
+
+            var activeStyle = 'border-bottom:2px solid var(--color-primary);color:var(--color-primary);';
+            var inactiveStyle = 'border-bottom:2px solid transparent;color:var(--color-text-muted);';
+
+            function setActiveTab(tabId) {
+                for (var i = 0; i < sections.length; i++) {
+                    var tab = document.getElementById(sections[i].tabId);
+                    if (tab) {
+                        tab.style.cssText = tab.style.cssText
+                            .replace('border-bottom:2px solid var(--color-primary);color:var(--color-primary);', '')
+                            .replace('border-bottom:2px solid transparent;color:var(--color-text-muted);', '');
+                        if (sections[i].tabId === tabId) {
+                            tab.style.borderBottom = '2px solid var(--color-primary)';
+                            tab.style.color = 'var(--color-primary)';
+                        } else {
+                            tab.style.borderBottom = '2px solid transparent';
+                            tab.style.color = 'var(--color-text-muted)';
+                        }
+                    }
+                }
+            }
+
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    for (var i = 0; i < entries.length; i++) {
+                        if (entries[i].isIntersecting) {
+                            var sectionId = entries[i].target.id;
+                            for (var j = 0; j < sections.length; j++) {
+                                if (sections[j].id === sectionId) {
+                                    setActiveTab(sections[j].tabId);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }, { threshold: 0.3 });
+
+                for (var k = 0; k < sections.length; k++) {
+                    var el = document.getElementById(sections[k].id);
+                    if (el) { observer.observe(el); }
+                }
+            }
+
+            // Tab inicial
+            setActiveTab('tab-casa');
+        })();
+    </script>
+</body>
+
+</html>

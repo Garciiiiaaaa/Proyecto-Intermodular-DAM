@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes – El Pájaro Verde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('clientes')}"></div>
+
+        <main class="admin-main">
+
+            <div class="admin-page-header">
+                <h1>Clientes</h1>
+                <p class="text-muted" th:text="${#lists.size(clientes)} + ' registrados'">0 registrados</p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <div class="admin-table-header">
+                    <h2>Listado de clientes</h2>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Fecha alta</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${clientes}">
+                                <td th:text="${c.idCliente}"></td>
+                                <td th:text="${c.nombre + ' ' + c.apellidos}"></td>
+                                <td>
+                                    <a th:href="'mailto:' + ${c.email}" th:text="${c.email}"
+                                        style="color:var(--color-forest);"></a>
+                                </td>
+                                <td th:text="${c.telefono}"></td>
+                                <td th:text="${#temporals.format(c.fechaAlta, 'dd/MM/yyyy')}"></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(clientes)}">
+                                <td colspan="5" style="text-align:center;color:var(--color-text-muted);padding:2rem;">
+                                    No hay clientes registrados
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>
